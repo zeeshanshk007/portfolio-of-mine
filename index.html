@@ -1,0 +1,260 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Portfolio | AI-ML Portfolio</title>
+  <style>
+    /* General */
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; scroll-behavior: smooth; }
+    body { background: #0a0a0a; color: #fff; line-height: 1.6; cursor: none; }
+    a { text-decoration: none; color: #ff0033; transition: 0.3s; }
+    a:hover { color: #fff; }
+
+    /* Navbar */
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: #111; position: sticky; top: 0; z-index: 1000; }
+    nav h1 { color: #ff0033; font-size: 1.5rem; text-shadow: 0 0 10px #ff0033; }
+    nav ul { display: flex; gap: 1.5rem; list-style: none; }
+    nav ul li a { font-weight: 500; }
+
+    /* Hero */
+    .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; animation: fadeIn 2s ease-in-out; }
+    .hero h1 { font-size: 3rem; color: #ff0033; text-shadow: 0 0 15px #ff0033; }
+    .hero p { font-size: 1.2rem; color: #bbb; margin-top: 10px; }
+    .hero img {
+      margin-top: 20px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 4px solid #ff0033;
+      box-shadow: 0 0 20px #ff0033;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .hero img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px #ff0033;
+    }
+
+    /* Typewriter Effect */
+    .typewriter {
+      display: inline-block;
+      border-right: 3px solid #ff0033;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 6s steps(50, end) infinite alternate, blink 0.75s step-end infinite;
+    }
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 50ch }
+    }
+    @keyframes blink {
+      50% { border-color: transparent }
+    }
+
+    .btn { margin-top: 20px; padding: 10px 20px; border: 2px solid #ff0033; border-radius: 30px; background: transparent; color: #ff0033; cursor: pointer; transition: 0.4s; }
+    .btn:hover { background: #ff0033; color: #fff; box-shadow: 0 0 15px #ff0033; }
+
+    /* Sections */
+    section { padding: 4rem 10%; }
+    h2 { text-align: center; font-size: 2.2rem; margin-bottom: 2rem; color: #ff0033; text-shadow: 0 0 10px #ff0033; }
+    .content { max-width: 800px; margin: auto; text-align: center; }
+
+    /* Skills */
+    .skills { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .skill {
+      background: #111;
+      padding: 10px 20px;
+      border: 1px solid #ff0033;
+      border-radius: 20px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .skill:hover {
+      background: #ff0033;
+      color: #fff;
+      box-shadow: 0 0 10px #ff0033;
+    }
+
+    /* Hobbies */
+    .hobbies { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .hobby {
+      background: #111;
+      padding: 12px 24px;
+      border: 1px solid #ff0033;
+      border-radius: 20px;
+      transition: 0.3s;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .hobby:hover {
+      background: #ff0033;
+      color: #fff;
+      box-shadow: 0 0 10px #ff0033;
+    }
+
+    /* Footer */
+    footer { background: #111; padding: 2rem; text-align: center; }
+    .socials a { margin: 0 15px; font-size: 1.2rem; }
+
+    /* Animation Keyframes */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+
+    /* Custom Cursor */
+    .cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 25px;
+      height: 25px;
+      border: 2px solid #ff0033;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 15px #ff0033;
+      animation: pulse 1.5s infinite;
+      z-index: 2000;
+    }
+    @keyframes pulse {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.7; }
+      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <h1>Jeesan</h1>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#hobbies">Hobbies</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1>Hi, I'm <span style="animation: blink 1s infinite;">Jeesan</span></h1>
+    <p class="typewriter">AI & ML Enthusiast | Future Software Developer | AI Explorer</p>
+    <img src="https://avatars.githubusercontent.com/u/203152049?v=4" alt="Jeesan">
+    <a href="#projects" class="btn">Explore My Portfolio</a>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="reveal">
+    <h2>About Me</h2>
+    <div class="content">
+      <p>I am a Computer Science student (AI & ML specialization), passionate about building AI-powered apps, games, and modern websites. I’m currently learning Data Structures & Algorithms, Machine Learning, and Full-Stack Web Development.</p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="reveal">
+    <h2>Skills</h2>
+    <div class="skills">
+      <a class="skill" href="https://en.wikipedia.org/wiki/C_(programming_language)" target="_blank">C</a>
+      <a class="skill" href="https://en.wikipedia.org/wiki/Python_(programming_language)" target="_blank">Python</a>
+      <a class="skill" href="https://en.wikipedia.org/wiki/Java_(programming_language)" target="_blank">Java</a>
+      <a class="skill" href="https://en.wikipedia.org/wiki/Machine_learning" target="_blank">Machine Learning</a>
+      <a class="skill" href="https://en.wikipedia.org/wiki/Data_structure" target="_blank">DSA (Java)</a>
+      <a class="skill" href="https://en.wikipedia.org/wiki/Web_development" target="_blank">Web Development</a>
+    </div>
+  </section>
+
+  <!-- Hobbies -->
+  <section id="hobbies" class="reveal">
+    <h2>Hobbies & Interests</h2>
+    <div class="hobbies">
+      <div class="hobby">🎮 Gaming</div>
+      <div class="hobby">📖 Reading</div>
+      <div class="hobby">💻 Coding</div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="reveal">
+    <h2>Projects</h2>
+    <div class="content">
+      <p>🚧 Coming Soon 🚀</p>
+    </div>
+  </section>
+
+  <!-- Certificates -->
+  <section id="certificates" class="reveal">
+    <h2>Certificates</h2>
+    <div class="content">
+      <p>🎓 <a href="https://cert.devtown.in/verify/bxqh0" target="_blank">Certificate 1</a></p>
+      <p>🎓 <a href="https://cert.devtown.in/verify/AQfho" target="_blank">Certificate 2</a></p>
+      <p>🎓 <a href="https://learn.pwskills.com/certificate/651d3956-82ea-4fb7-985d-ef0acbf91a2a" target="_blank">Certificate 3</a></p>
+      <p>🎓 <a href="https://www.cert.devtown.in/verify/25gjfa" target="_blank">Certificate 4</a></p>
+      <p>🎓 <a href="https://www.cert.devtown.in/verify/2bP9oh" target="_blank">Certificate 5</a></p>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="reveal">
+    <h2>Experience & Achievements</h2>
+    <div class="content">
+      <p>🏆 Hack2Skill Vertex AI 20-Day Challenge – 2nd Rank (Bronze List) with 1050 Points.</p>
+      <p>💻 Built projects like a Property Dealing Website & 3D Car Showcase Website.</p>
+      <p>🤖 AI/ML Projects – Chatbot with LM Studio, Image Recognition with Vertex AI.</p>
+      <p>📜 Certifications in AI, Cloud, and Hackathons.</p>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="reveal">
+    <h2>Contact Me</h2>
+    <div class="content">
+      <p>📧 Email: <a href="mailto:shekhiqbal039@gmail.com">shekhiqbal039@gmail.com</a></p>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/mahmad-jeesan-shekh-437b1731b" target="_blank">🔗 LinkedIn</a>
+        <a href="https://github.com/zeeshanshk007" target="_blank">💻 GitHub</a>
+        <a href="https://x.com/jeesan_shk" target="_blank">🐦 Twitter</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Jeesan | Designed with ❤️ in Red & Black</p>
+  </footer>
+
+  <!-- Scroll Animation + Cursor -->
+  <script>
+    function reveal() {
+      const reveals = document.querySelectorAll(".reveal");
+      for (let i = 0; i < reveals.length; i++) {
+        const windowHeight = window.innerHeight;
+        const elementTop = reveals[i].getBoundingClientRect().top;
+        const elementVisible = 100;
+        if (elementTop < windowHeight - elementVisible) {
+          reveals[i].classList.add("active");
+        } else {
+          reveals[i].classList.remove("active");
+        }
+      }
+    }
+    window.addEventListener("scroll", reveal);
+    reveal();
+
+    /* Custom Cursor */
+    const cursor = document.createElement("div");
+    cursor.classList.add("cursor");
+    document.body.appendChild(cursor);
+    document.addEventListener("mousemove", (e) => {
+      cursor.style.top = e.clientY + "px";
+      cursor.style.left = e.clientX + "px";
+    });
+  </script>
+
+</body>
+</html>
